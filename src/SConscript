@@ -39,8 +39,8 @@ if rtconfig.PLATFORM in ['gcc']: # only for GCC
     LOCAL_CFLAGS += ' -Wparentheses -Wlogical-op ' # operation warning
     LOCAL_CFLAGS += ' -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes' # function declaration warning
     if 'mips' not in rtconfig.PREFIX: # mips toolchain does not support
-        LOCAL_CFLAGS += ' -Wimplicit-fallthrough' # implicit fallthrough warning
-        LOCAL_CFLAGS += ' -Wduplicated-cond -Wduplicated-branches' # duplicated condition warning
+        LOCAL_CFLAGS += ' -Wno-fallthrough' # implicit fallthrough warning
+        LOCAL_CFLAGS += ' -Wduplicated-cond -Wduplicated-cond' # duplicated condition warning
     if rtconfig.ARCH not in ['sim']:
         LINKFLAGS += ' -Wl,--gc-sections,--print-memory-usage' # remove unused sections and print memory usage
 
